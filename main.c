@@ -5,6 +5,7 @@
 #include<SDL3/SDL_main.h>
 #include <SDL3/SDL_oldnames.h>
 #include <SDL3/SDL_render.h>
+#include <SDL3/SDL_scancode.h>
 #include <SDL3/SDL_timer.h>
 #include <SDL3/SDL_video.h>
 #include<stdio.h>
@@ -100,10 +101,19 @@ void game_free(Game **game) {
 
 void game_events(Game *g) {
     while (SDL_PollEvent(&g->event)) {
+        // Add key inputs in this loop with switch-case structures:
         switch(g->event.type) {
             case SDL_EVENT_QUIT:
                 g->is_running=false;
                 break;
+            case SDL_EVENT_KEY_DOWN:
+                switch (g->event.key.scancode) {
+                    case SDL_SCANCODE_ESCAPE:
+                        g->is_running=false;
+                        break;
+                    default:
+                        break;
+                }
             default:
                 break;
         }
